@@ -12,7 +12,11 @@
            1. MONOCHROME DESIGN TOKENS (NIGHT & DAY MODES)
            ========================================================= */
         :root, [data-theme="night"] {
-            --bg-gradient: linear-gradient(135deg, #050505 0%, #141414 45%, #262626 100%);
+            --grad-start: #050505;
+            --grad-mid: #141414;
+            --grad-end: #262626;
+            --grad-angle: 135deg;
+            --bg-gradient: linear-gradient(var(--grad-angle), var(--grad-start) 0%, var(--grad-mid) 45%, var(--grad-end) 100%);
             --surface-1: rgba(20, 20, 20, 0.72);
             --surface-2: rgba(34, 34, 34, 0.52);
             --surface-elevated: rgba(45, 45, 45, 0.65);
@@ -28,7 +32,11 @@
         }
 
         [data-theme="day"] {
-            --bg-gradient: linear-gradient(135deg, #ffffff 0%, #efefef 50%, #dcdcdc 100%);
+            --grad-start: #ffffff;
+            --grad-mid: #efefef;
+            --grad-end: #dcdcdc;
+            --grad-angle: 135deg;
+            --bg-gradient: linear-gradient(var(--grad-angle), var(--grad-start) 0%, var(--grad-mid) 50%, var(--grad-end) 100%);
             --surface-1: rgba(255, 255, 255, 0.78);
             --surface-2: rgba(242, 242, 242, 0.62);
             --surface-elevated: rgba(255, 255, 255, 0.92);
@@ -64,7 +72,7 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            transition: background 0.45s ease, color 0.35s ease;
+            transition: background 0.35s ease, color 0.35s ease;
             position: relative;
             overflow-x: hidden;
         }
@@ -185,16 +193,103 @@
         }
 
         /* =========================================================
-           4. LAYOUT & PAGE VIEWPORT
+           4. LAYOUT & GRADIENT CUSTOMIZER BAR
            ========================================================= */
         main {
             position: relative;
             z-index: 1;
             width: 100%;
             max-width: 1140px;
-            margin: 36px auto 60px;
+            margin: 24px auto 60px;
             padding: 0 24px;
             flex: 1;
+        }
+
+        .gradient-bar {
+            background: var(--surface-1);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 12px 18px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow-card);
+        }
+
+        .gradient-controls {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .grad-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .grad-label input[type="color"] {
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .grad-label input[type="range"] {
+            width: 90px;
+            accent-color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .preset-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .swatch-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid var(--border-strong);
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.2s ease;
+        }
+
+        .swatch-btn:hover {
+            transform: scale(1.15);
+        }
+
+        .btn-mini {
+            background: var(--surface-2);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-mini:hover {
+            background: var(--accent-solid);
+            color: var(--accent-contrast);
         }
 
         .view-section {
@@ -318,6 +413,7 @@
             color: var(--text-primary);
             text-decoration: underline;
             text-underline-offset: 3px;
+            word-break: break-all;
         }
 
         /* =========================================================
@@ -481,39 +577,56 @@
             filter: grayscale(60%) sepia(10%) contrast(1.1);
         }
 
-        .club-logo-stage {
+        /* RCPMSC Logo: Full border-to-border fit */
+        .club-box-rcpmsc {
             position: relative;
             border-radius: 16px;
             overflow: hidden;
-            border: 1px solid var(--border-strong);
-            background: #050505;
-            height: 240px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 18px;
+            border: 2px solid var(--border-strong);
+            background: #000000;
+            height: 260px;
+            width: 100%;
             margin-bottom: 18px;
-            box-shadow: inset 0 0 36px rgba(255, 255, 255, 0.05);
         }
 
-        .club-logo-stage img.rcpmsc-logo {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            filter: contrast(1.2) brightness(1.08);
+        .club-box-rcpmsc img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
             transition: transform 0.4s ease;
         }
 
-        .club-logo-stage img.rcpd-logo-bright {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            filter: brightness(1.9) contrast(1.5) drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
-            transition: transform 0.4s ease, filter 0.4s ease;
+        .club-box-rcpmsc:hover img {
+            transform: scale(1.03);
         }
 
-        .club-logo-stage:hover img {
-            transform: scale(1.04);
+        /* RCPD Logo: High-visibility plate so dark/thin lines & text read clearly */
+        .club-box-rcpd {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid var(--border-strong);
+            background: #f4f4f4;
+            height: 260px;
+            width: 100%;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .club-box-rcpd img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: contrast(1.65) brightness(1.12);
+            transition: transform 0.4s ease;
+        }
+
+        .club-box-rcpd:hover img {
+            transform: scale(1.03);
         }
 
         .role-badge {
@@ -622,7 +735,7 @@
         }
 
         /* =========================================================
-           9. TIMELINE, SOCIAL LINKS & CONTACT FORM
+           9. TIMELINE, SOCIAL LOGOS & CONTACT FORM
            ========================================================= */
         .timeline-item {
             position: relative;
@@ -644,9 +757,53 @@
 
         .social-links-row {
             display: flex;
-            gap: 10px;
+            gap: 12px;
             flex-wrap: wrap;
-            margin-top: 16px;
+            margin-top: 18px;
+            align-items: center;
+        }
+
+        .social-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background: var(--surface-2);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.84rem;
+            font-weight: 600;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .social-badge:hover {
+            transform: translateY(-2px);
+            border-color: var(--text-primary);
+        }
+
+        .social-badge.neon-ig {
+            border-color: rgba(255, 42, 133, 0.65);
+            box-shadow: 0 0 14px rgba(255, 0, 127, 0.28), inset 0 0 10px rgba(0, 245, 212, 0.12);
+        }
+
+        .social-badge.neon-ig:hover {
+            box-shadow: 0 0 22px rgba(255, 0, 127, 0.55), 0 0 12px rgba(0, 245, 212, 0.35);
+        }
+
+        .fb-icon {
+            width: 18px;
+            height: 18px;
+            color: #1877f2;
+            flex-shrink: 0;
+        }
+
+        .ig-neon-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            filter: drop-shadow(0 0 6px rgba(255, 0, 127, 0.8)) drop-shadow(0 0 10px rgba(0, 245, 212, 0.55));
         }
 
         .field {
@@ -689,26 +846,27 @@
         }
 
         .footer-socials {
-            margin-top: 8px;
+            margin-top: 10px;
             display: flex;
             justify-content: center;
-            gap: 18px;
+            gap: 14px;
             flex-wrap: wrap;
-        }
-
-        .footer-socials a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .footer-socials a:hover {
-            color: var(--text-primary);
-            text-decoration: underline;
         }
     </style>
 </head>
 <body>
+
+    <!-- SHARED SVG GRADIENTS FOR NEON INSTAGRAM LOGO -->
+    <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+        <defs>
+            <linearGradient id="igNeonGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#ffbe0b" />
+                <stop offset="30%" stop-color="#ff007f" />
+                <stop offset="65%" stop-color="#b5179e" />
+                <stop offset="100%" stop-color="#00f5d4" />
+            </linearGradient>
+        </defs>
+    </svg>
 
     <!-- HEADER NAVIGATION -->
     <header class="site-header">
@@ -734,6 +892,39 @@
     </header>
 
     <main>
+
+        <!-- =====================================================
+             BACKGROUND GRADIENT COLOUR CUSTOMIZER BAR
+             ===================================================== -->
+        <div class="gradient-bar" role="region" aria-label="Background Gradient Customizer">
+            <div class="gradient-controls">
+                <span class="eyebrow" style="margin:0; letter-spacing:1.4px;">Gradient Bar</span>
+                <label class="grad-label">
+                    Start
+                    <input type="color" id="gradStart" value="#050505">
+                </label>
+                <label class="grad-label">
+                    Mid
+                    <input type="color" id="gradMid" value="#141414">
+                </label>
+                <label class="grad-label">
+                    End
+                    <input type="color" id="gradEnd" value="#262626">
+                </label>
+                <label class="grad-label">
+                    Angle <span id="angleVal">135°</span>
+                    <input type="range" id="gradAngle" min="0" max="360" value="135">
+                </label>
+            </div>
+
+            <div class="preset-row">
+                <button type="button" class="swatch-btn" title="Obsidian Noir" style="background: linear-gradient(135deg, #050505, #1b1b1b, #363636);" data-colors="#050505,#1b1b1b,#363636"></button>
+                <button type="button" class="swatch-btn" title="Silver Mist" style="background: linear-gradient(135deg, #ffffff, #e6e6e6, #c8c8c8);" data-colors="#ffffff,#e6e6e6,#c8c8c8"></button>
+                <button type="button" class="swatch-btn" title="Slate Charcoal" style="background: linear-gradient(135deg, #0f172a, #1e293b, #334155);" data-colors="#0f172a,#1e293b,#334155"></button>
+                <button type="button" class="swatch-btn" title="Crimson Shadow" style="background: linear-gradient(135deg, #140507, #3b0912, #6b1020);" data-colors="#140507,#3b0912,#6b1020"></button>
+                <button type="button" class="btn-mini" id="resetGradBtn">Reset</button>
+            </div>
+        </div>
 
         <!-- =====================================================
              PAGE 1: HOME (INTRODUCTION + PHOTO ONLY — NO CLUB)
@@ -978,9 +1169,8 @@
                 <!-- Club 1: RCPMSC -->
                 <div class="panel faded">
                     <div class="panel-body">
-                        <div class="club-logo-stage">
-                            <img class="rcpmsc-logo"
-                                 src="271262997_105747875325687_5686850181689413463_n.jpg"
+                        <div class="club-box-rcpmsc">
+                            <img src="271262997_105747875325687_5686850181689413463_n.jpg"
                                  alt="RCPMSC — Rajshahi Cantonment Public Math and Science Club Logo">
                         </div>
                         <span class="role-badge">Former Secretary General • 2024–2025</span>
@@ -997,9 +1187,8 @@
                 <!-- Club 2: RCPD -->
                 <div class="panel">
                     <div class="panel-body">
-                        <div class="club-logo-stage">
-                            <img class="rcpd-logo-bright"
-                                 src="RCPD Logo Transparent.jpg"
+                        <div class="club-box-rcpd">
+                            <img src="RCPD Logo Transparent.jpg"
                                  alt="RCPD — Rajshahi Cantonment Public Debaters Logo">
                         </div>
                         <span class="role-badge">Secretary of Press &amp; Publications • 2026–2027</span>
@@ -1088,14 +1277,28 @@
                             <li><strong>Name:</strong> Umaier Abdullah Abrar</li>
                             <li><strong>Phone / WhatsApp:</strong> <a class="inline-link" href="https://wa.me/8801534240289" target="_blank" rel="noopener noreferrer">+8801534240289</a></li>
                             <li><strong>Email:</strong> <a class="inline-link" href="mailto:umaier2008@gmail.com">umaier2008@gmail.com</a></li>
-                            <li><strong>Facebook:</strong> <a class="inline-link" href="https://www.facebook.com/profile.php?id=100078017671333" target="_blank" rel="noopener noreferrer">Facebook Profile</a></li>
-                            <li><strong>Instagram:</strong> <a class="inline-link" href="https://www.instagram.com/_umaier_/?hl=en" target="_blank" rel="noopener noreferrer">@_umaier_</a></li>
+                            <li><strong>Facebook:</strong> <a class="inline-link" href="https://www.facebook.com/profile.php?id=100078017671333" target="_blank" rel="noopener noreferrer">https://www.facebook.com/profile.php?id=100078017671333</a></li>
+                            <li><strong>Instagram:</strong> <a class="inline-link" href="https://www.instagram.com/_umaier_/?hl=en" target="_blank" rel="noopener noreferrer">https://www.instagram.com/_umaier_/?hl=en</a></li>
                             <li><strong>Class &amp; Form:</strong> Class XI — Form Tagar (Roll: 312)</li>
                         </ul>
 
                         <div class="social-links-row">
-                            <a class="btn-solid" href="https://www.facebook.com/profile.php?id=100078017671333" target="_blank" rel="noopener noreferrer">Facebook</a>
-                            <a class="btn-solid" href="https://www.instagram.com/_umaier_/?hl=en" target="_blank" rel="noopener noreferrer">Instagram</a>
+                            <a class="social-badge" href="https://www.facebook.com/profile.php?id=100078017671333" target="_blank" rel="noopener noreferrer">
+                                <svg class="fb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                                </svg>
+                                Facebook
+                            </a>
+
+                            <a class="social-badge neon-ig" href="https://www.instagram.com/_umaier_/?hl=en" target="_blank" rel="noopener noreferrer">
+                                <svg class="ig-neon-icon" viewBox="0 0 24 24" fill="none" stroke="url(#igNeonGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                                Instagram
+                            </a>
+
                             <button type="button" class="btn-outline" id="copyIdBtn">Copy Contact Details</button>
                         </div>
                         <p id="copyFeedback" style="margin-top: 12px; font-size: 0.85rem; font-weight: 600;"></p>
@@ -1127,8 +1330,21 @@
     <footer>
         <div>Umaier Abdullah Abrar — Class XI • Form: Tagar • Roll: 312 • +8801534240289 • umaier2008@gmail.com</div>
         <div class="footer-socials">
-            <a href="https://www.facebook.com/profile.php?id=100078017671333" target="_blank" rel="noopener noreferrer">Facebook</a>
-            <a href="https://www.instagram.com/_umaier_/?hl=en" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a class="social-badge" href="https://www.facebook.com/profile.php?id=100078017671333" target="_blank" rel="noopener noreferrer">
+                <svg class="fb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                </svg>
+                Facebook
+            </a>
+
+            <a class="social-badge neon-ig" href="https://www.instagram.com/_umaier_/?hl=en" target="_blank" rel="noopener noreferrer">
+                <svg class="ig-neon-icon" viewBox="0 0 24 24" fill="none" stroke="url(#igNeonGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                Instagram
+            </a>
         </div>
     </footer>
 
@@ -1158,6 +1374,64 @@
         });
 
         /* =========================================================
+           BACKGROUND GRADIENT COLOUR CUSTOMIZER BAR
+           ========================================================= */
+        const gradStartInput = document.getElementById('gradStart');
+        const gradMidInput = document.getElementById('gradMid');
+        const gradEndInput = document.getElementById('gradEnd');
+        const gradAngleInput = document.getElementById('gradAngle');
+        const angleValLabel = document.getElementById('angleVal');
+        const resetGradBtn = document.getElementById('resetGradBtn');
+
+        function applyCustomGradient() {
+            const root = document.documentElement;
+            const angle = gradAngleInput.value + 'deg';
+            root.style.setProperty('--grad-start', gradStartInput.value);
+            root.style.setProperty('--grad-mid', gradMidInput.value);
+            root.style.setProperty('--grad-end', gradEndInput.value);
+            root.style.setProperty('--grad-angle', angle);
+            angleValLabel.textContent = angle;
+        }
+
+        [gradStartInput, gradMidInput, gradEndInput, gradAngleInput].forEach(ctrl => {
+            ctrl.addEventListener('input', applyCustomGradient);
+        });
+
+        document.querySelectorAll('.swatch-btn').forEach(swatch => {
+            swatch.addEventListener('click', () => {
+                const [s, m, e] = swatch.dataset.colors.split(',');
+                gradStartInput.value = s;
+                gradMidInput.value = m;
+                gradEndInput.value = e;
+                applyCustomGradient();
+            });
+        });
+
+        function syncGradientPickersToTheme(theme) {
+            if (theme === 'night') {
+                gradStartInput.value = '#050505';
+                gradMidInput.value = '#141414';
+                gradEndInput.value = '#262626';
+            } else {
+                gradStartInput.value = '#ffffff';
+                gradMidInput.value = '#efefef';
+                gradEndInput.value = '#dcdcdc';
+            }
+            gradAngleInput.value = 135;
+            const root = document.documentElement;
+            root.style.removeProperty('--grad-start');
+            root.style.removeProperty('--grad-mid');
+            root.style.removeProperty('--grad-end');
+            root.style.removeProperty('--grad-angle');
+            angleValLabel.textContent = '135°';
+        }
+
+        resetGradBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'night';
+            syncGradientPickersToTheme(currentTheme);
+        });
+
+        /* =========================================================
            NIGHT MODE / DAY MODE TOGGLE
            ========================================================= */
         const themeBtn = document.getElementById('themeBtn');
@@ -1172,6 +1446,7 @@
             html.setAttribute('data-theme', nextTheme);
             themeIcon.textContent = nextTheme === 'night' ? '☀' : '☾';
             themeText.textContent = nextTheme === 'night' ? 'Day Mode' : 'Night Mode';
+            syncGradientPickersToTheme(nextTheme);
         });
 
         /* =========================================================
@@ -1224,3 +1499,4 @@
 
 </body>
 </html>
+
