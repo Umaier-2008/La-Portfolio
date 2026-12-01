@@ -411,6 +411,10 @@
             font-weight: 600;
             cursor: pointer;
             transition: transform 0.2s ease, opacity 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .btn-solid:hover {
@@ -429,6 +433,10 @@
             font-weight: 600;
             cursor: pointer;
             transition: background 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .btn-outline:hover {
@@ -436,7 +444,7 @@
         }
 
         /* =========================================================
-           7. GRIDS, VINTAGE PHOTOGRAPHY & INSTITUTION PHOTO
+           7. GRIDS, VINTAGE PHOTOGRAPHY & CLUB LOGOS
            ========================================================= */
         .grid-2 {
             display: grid;
@@ -473,6 +481,55 @@
             filter: grayscale(60%) sepia(10%) contrast(1.1);
         }
 
+        .club-logo-stage {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-strong);
+            background: #050505;
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: inset 0 0 36px rgba(255, 255, 255, 0.05);
+        }
+
+        .club-logo-stage img.rcpmsc-logo {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: contrast(1.2) brightness(1.08);
+            transition: transform 0.4s ease;
+        }
+
+        .club-logo-stage img.rcpd-logo-bright {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: brightness(1.9) contrast(1.5) drop-shadow(0 0 10px rgba(255, 255, 255, 0.25));
+            transition: transform 0.4s ease, filter 0.4s ease;
+        }
+
+        .club-logo-stage:hover img {
+            transform: scale(1.04);
+        }
+
+        .role-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border-strong);
+            background: var(--surface-2);
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
         .institution-frame {
             position: relative;
             border-radius: 16px;
@@ -501,8 +558,8 @@
             bottom: 0;
             inset-inline: 0;
             padding: 8px 12px;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
-            color: #f0f0f0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.88), transparent);
+            color: #f5f5f5;
             font-size: 0.72rem;
             letter-spacing: 0.8px;
             text-transform: uppercase;
@@ -565,7 +622,7 @@
         }
 
         /* =========================================================
-           9. TIMELINE & CONTACT FORM
+           9. TIMELINE, SOCIAL LINKS & CONTACT FORM
            ========================================================= */
         .timeline-item {
             position: relative;
@@ -583,6 +640,13 @@
             height: 10px;
             border-radius: 50%;
             background: var(--accent-solid);
+        }
+
+        .social-links-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 16px;
         }
 
         .field {
@@ -623,6 +687,25 @@
             font-size: 0.82rem;
             color: var(--text-muted);
         }
+
+        .footer-socials {
+            margin-top: 8px;
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        .footer-socials a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-socials a:hover {
+            color: var(--text-primary);
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
@@ -638,6 +721,7 @@
                 <button type="button" class="nav-link active" data-target="home">Home</button>
                 <button type="button" class="nav-link" data-target="hobbies">Hobbies</button>
                 <button type="button" class="nav-link" data-target="skills">Skills</button>
+                <button type="button" class="nav-link" data-target="clubs">Clubs</button>
                 <button type="button" class="nav-link" data-target="academics">Academics</button>
                 <button type="button" class="nav-link" data-target="contact">Contact</button>
             </nav>
@@ -683,7 +767,7 @@
 
                         <div class="cta-row">
                             <button type="button" class="btn-solid" onclick="goPage('hobbies')">Explore Hobbies</button>
-                            <button type="button" class="btn-outline" onclick="goPage('skills')">View Skills</button>
+                            <button type="button" class="btn-outline" onclick="goPage('clubs')">Club Activities</button>
                         </div>
                     </div>
                 </div>
@@ -708,8 +792,9 @@
                         <ol>
                             <li><strong>Hobbies:</strong> Personal pastimes, vintage football archives, and club heritage.</li>
                             <li><strong>Skills:</strong> Presentation design, documentation, Canva graphics, and web craft.</li>
+                            <li><strong>Clubs:</strong> Leadership roles in RCPMSC and RCPD.</li>
                             <li><strong>Academics:</strong> Eleven years at Rajshahi Cantonment Public School and College.</li>
-                            <li><strong>Contact:</strong> Phone/WhatsApp, email, and direct message form.</li>
+                            <li><strong>Contact:</strong> Phone/WhatsApp, email, social links, and message form.</li>
                         </ol>
                     </div>
                 </div>
@@ -878,7 +963,60 @@
         </section>
 
         <!-- =====================================================
-             PAGE 4: ACADEMICS (11 YEARS AT RAJCPSC + INSTITUTION PHOTO)
+             PAGE 4: CLUB ACTIVITIES (RCPMSC & RCPD)
+             ===================================================== -->
+        <section id="clubs" class="view-section">
+            <div class="panel">
+                <div class="panel-body">
+                    <span class="eyebrow">Leadership &amp; Organizations</span>
+                    <h1>Club Activities</h1>
+                    <p>Serving in executive and editorial capacities across science, mathematics, and debate at Rajshahi Cantonment Public School and College.</p>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <!-- Club 1: RCPMSC -->
+                <div class="panel faded">
+                    <div class="panel-body">
+                        <div class="club-logo-stage">
+                            <img class="rcpmsc-logo"
+                                 src="271262997_105747875325687_5686850181689413463_n.jpg"
+                                 alt="RCPMSC — Rajshahi Cantonment Public Math and Science Club Logo">
+                        </div>
+                        <span class="role-badge">Former Secretary General • 2024–2025</span>
+                        <h2>RCPMSC</h2>
+                        <p><strong>Rajshahi Cantonment Public Math and Science Club</strong></p>
+                        <ul>
+                            <li><strong>Role Held:</strong> Former Secretary General</li>
+                            <li><strong>Term:</strong> 2024–2025</li>
+                            <li><strong>Focus:</strong> Mathematical problem-solving, scientific inquiry, and club coordination.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Club 2: RCPD -->
+                <div class="panel">
+                    <div class="panel-body">
+                        <div class="club-logo-stage">
+                            <img class="rcpd-logo-bright"
+                                 src="RCPD Logo Transparent.jpg"
+                                 alt="RCPD — Rajshahi Cantonment Public Debaters Logo">
+                        </div>
+                        <span class="role-badge">Secretary of Press &amp; Publications • 2026–2027</span>
+                        <h2>RCPD</h2>
+                        <p><strong>Rajshahi Cantonment Public Debaters</strong></p>
+                        <ul>
+                            <li><strong>Current Role:</strong> Secretary of Press and Publications</li>
+                            <li><strong>Term:</strong> 2026–2027</li>
+                            <li><strong>Focus:</strong> Publications, press coverage, editorial clarity, and debate communications.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             PAGE 5: ACADEMICS (11 YEARS AT RAJCPSC + INSTITUTION PHOTO)
              ===================================================== -->
         <section id="academics" class="view-section">
             <div class="panel">
@@ -888,7 +1026,7 @@
                     <p>Spending eleven formative years at <strong>Rajshahi Cantonment Public School and College (RAJCPSC)</strong> has shaped my discipline, study habits, and character from early school years through Class XI in Form Tagar.</p>
 
                     <div class="institution-frame">
-                        <img src="rajcpsc.jpg"
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Rajshahi_Cantonment_Public_School_and_College.jpg/1200px-Rajshahi_Cantonment_Public_School_and_College.jpg"
                              alt="Rajshahi Cantonment Public School and College"
                              onerror="this.src='WhatsApp Image 2026-12-01 at 4.00.17 PM.jpeg'">
                         <span class="vintage-caption">Rajshahi Cantonment Public School and College • 11 Years of Learning</span>
@@ -931,14 +1069,14 @@
         </section>
 
         <!-- =====================================================
-             PAGE 5: CONTACT (PHONE/WHATSAPP + EMAIL + FORM)
+             PAGE 6: CONTACT (PHONE/WHATSAPP + EMAIL + SOCIALS + FORM)
              ===================================================== -->
         <section id="contact" class="view-section">
             <div class="panel">
                 <div class="panel-body">
                     <span class="eyebrow">Correspondence</span>
                     <h1>Get In Touch</h1>
-                    <p>Connect with Umaier Abdullah Abrar (Class XI, Form: Tagar, Roll: 312) via phone/WhatsApp, email, or the message box below.</p>
+                    <p>Connect with Umaier Abdullah Abrar (Class XI, Form: Tagar, Roll: 312) via phone/WhatsApp, email, social media, or the message box below.</p>
                 </div>
             </div>
 
@@ -950,12 +1088,17 @@
                             <li><strong>Name:</strong> Umaier Abdullah Abrar</li>
                             <li><strong>Phone / WhatsApp:</strong> <a class="inline-link" href="https://wa.me/8801534240289" target="_blank" rel="noopener noreferrer">+8801534240289</a></li>
                             <li><strong>Email:</strong> <a class="inline-link" href="mailto:umaier2008@gmail.com">umaier2008@gmail.com</a></li>
+                            <li><strong>Facebook:</strong> <a class="inline-link" href="https://www.facebook.com/profile.php?id=100078017671333" target="_blank" rel="noopener noreferrer">Facebook Profile</a></li>
+                            <li><strong>Instagram:</strong> <a class="inline-link" href="https://www.instagram.com/_umaier_/?hl=en" target="_blank" rel="noopener noreferrer">@_umaier_</a></li>
                             <li><strong>Class &amp; Form:</strong> Class XI — Form Tagar (Roll: 312)</li>
                         </ul>
-                        <div style="margin-top: 18px;">
-                            <button type="button" class="btn-outline" id="copyIdBtn">Copy Contact &amp; ID Details</button>
-                            <p id="copyFeedback" style="margin-top: 10px; font-size: 0.85rem; font-weight: 600;"></p>
+
+                        <div class="social-links-row">
+                            <a class="btn-solid" href="https://www.facebook.com/profile.php?id=100078017671333" target="_blank" rel="noopener noreferrer">Facebook</a>
+                            <a class="btn-solid" href="https://www.instagram.com/_umaier_/?hl=en" target="_blank" rel="noopener noreferrer">Instagram</a>
+                            <button type="button" class="btn-outline" id="copyIdBtn">Copy Contact Details</button>
                         </div>
+                        <p id="copyFeedback" style="margin-top: 12px; font-size: 0.85rem; font-weight: 600;"></p>
                     </div>
                 </div>
 
@@ -982,7 +1125,11 @@
     </main>
 
     <footer>
-        Umaier Abdullah Abrar — Class XI • Form: Tagar • Roll: 312 • +8801534240289 • umaier2008@gmail.com
+        <div>Umaier Abdullah Abrar — Class XI • Form: Tagar • Roll: 312 • +8801534240289 • umaier2008@gmail.com</div>
+        <div class="footer-socials">
+            <a href="https://www.facebook.com/profile.php?id=100078017671333" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.instagram.com/_umaier_/?hl=en" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
     </footer>
 
     <script>
@@ -1060,11 +1207,11 @@
            CONTACT FORM & CLIPBOARD HELPER
            ========================================================= */
         document.getElementById('copyIdBtn').addEventListener('click', () => {
-            const summary = 'Umaier Abdullah Abrar | Class XI, Form Tagar, Roll 312 | +8801534240289 | umaier2008@gmail.com';
+            const summary = 'Umaier Abdullah Abrar | Class XI, Form Tagar, Roll 312 | +8801534240289 | umaier2008@gmail.com | FB: https://www.facebook.com/profile.php?id=100078017671333 | IG: https://www.instagram.com/_umaier_/?hl=en';
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(summary);
             }
-            document.getElementById('copyFeedback').textContent = 'Copied: ' + summary;
+            document.getElementById('copyFeedback').textContent = 'Copied contact & social links to clipboard.';
         });
 
         document.getElementById('contactForm').addEventListener('submit', (e) => {
