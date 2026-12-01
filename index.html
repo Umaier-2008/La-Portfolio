@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umaier Abdullah Abrar | Portfolio</title>
+    <style>
+        /* Vibrant Lime-Cyan Gradient Background */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a8ff78 0%, #78ffd6 50%, #00e5ff 100%);
+            min-height: 100vh;
+            color: #1a202c;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: rgba(255, 255, 255, 0.9);
+            width: 100%;
+            padding: 15px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background-color: #00b4d8;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        nav button:hover, nav button.active {
+            background-color: #0077b6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            width: 90%;
+            margin: 30px auto;
+        }
+
+        /* Page Sections (Hidden by default, toggled via JS) */
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Styled Boxes */
+        .box {
+            background-color: rgba(255, 255, 255, 0.92);
+            border-radius: 16px;
+            padding: 25px 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            border-left: 6px solid #00b4d8;
+        }
+
+        .liverpool-box {
+            border-left: 6px solid #c8102e; /* Liverpool Red */
+        }
+
+        /* Profile Header Layout */
+        .intro-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            text-align: left;
+        }
+
+        .profile-img {
+            width: 190px;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 4px solid #00b4d8;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .club-img {
+            width: 100%;
+            max-width: 320px;
+            height: auto;
+            border-radius: 12px;
+            border: 4px solid #c8102e;
+            display: block;
+            margin: 15px auto;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #023e8a;
+            font-size: 2rem;
+        }
+
+        h2 {
+            color: #0077b6;
+            border-bottom: 2px solid #90e0ef;
+            padding-bottom: 8px;
+            margin-top: 0;
+        }
+
+        .liverpool-box h1, .liverpool-box h2 {
+            color: #c8102e;
+            border-bottom-color: #f4a261;
+        }
+
+        /* Lists Styling */
+        ul, ol {
+            line-height: 1.8;
+            font-size: 1.05rem;
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #caf0f8;
+            color: #03045e;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: bold;
+            margin: 4px 4px 4px 0;
+        }
+
+        /* Grid for Side-by-Side Boxes */
+        .grid-boxes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            color: #023e8a;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar to Switch Pages -->
+    <nav>
+        <button class="nav-btn active" onclick="showPage('intro', this)">1. Introduction</button>
+        <button class="nav-btn" onclick="showPage('hobbies', this)">2. Hobbies</button>
+        <button class="nav-btn" onclick="showPage('skills', this)">3. Skills</button>
+        <button class="nav-btn" onclick="showPage('football', this)">4. Liverpool FC</button>
+    </nav>
+
+    <div class="container">
+
+        <!-- PAGE 1: INTRODUCTORY PAGE -->
+        <div id="intro" class="page active">
+            <div class="box">
+                <div class="intro-header">
+                    <!-- Ensure your image file is in the same folder with this exact filename -->
+                    <img src="WhatsApp Image 2026-12-01 at 4.00.17 PM.jpeg" alt="Umaier Abdullah Abrar" class="profile-img">
+                    <div>
+                        <h1>Umaier Abdullah Abrar</h1>
+                        <p>Welcome to my personal portfolio website! I am a dedicated student passionate about learning, technology, and football.</p>
+                        <div>
+                            <span class="badge">Class: XI</span>
+                            <span class="badge">Form: Tagar</span>
+                            <span class="badge">Roll: 312</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="box">
+                <h2>Student Profile Details</h2>
+                <ul>
+                    <li><strong>Full Name:</strong> Umaier Abdullah Abrar</li>
+                    <li><strong>Class:</strong> XI (11th Grade)</li>
+                    <li><strong>Form:</strong> Tagar</li>
+                    <li><strong>Roll Number:</strong> 312</li>
+                    <li><strong>Favourite Football Club:</strong> Liverpool FC</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- PAGE 2: HOBBIES PAGE -->
+        <div id="hobbies" class="page">
+            <div class="box">
+                <h1>My Hobbies & Interests</h1>
+                <p>Outside of my academic studies in Class XI, here are the activities I enjoy most in my free time:</p>
+            </div>
+
+            <div class="grid-boxes">
+                <div class="box">
+                    <h2>Sports & Outdoor</h2>
+                    <ul>
+                        <li>Playing football with friends</li>
+                        <li>Watching live Premier League & Champions League matches</li>
+                        <li>Evening walks and exploring the city</li>
+                    </ul>
+                </div>
+
+                <div class="box">
+                    <h2>Indoor & Creative</h2>
+                    <ul>
+                        <li>Building web pages and experimenting with HTML/CSS</li>
+                        <li>Reading interesting facts and sports history</li>
+                        <li>Listening to music and relaxing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: SKILLS PAGE -->
+        <div id="skills" class="page">
+            <div class="box">
+                <h1>My Skills</h1>
+                <p>A summary of the academic, technical, and personal skills I am actively developing:</p>
+            </div>
+
+            <div class="grid-boxes">
+                <div class="box">
+                    <h2>Technical & Academic Skills</h2>
+                    <ol>
+                        <li><strong>Web Design Basics:</strong> Structuring pages with HTML5 and styling with CSS3.</li>
+                        <li><strong>Problem Solving:</strong> Analytical thinking in Class XI subjects.</li>
+                        <li><strong>Presentation:</strong> Organizing information clearly and effectively.</li>
+                    </ol>
+                </div>
+
+                <div class="box">
+                    <h2>Personal & Teamwork Skills</h2>
+                    <ul>
+                        <li><strong>Team Collaboration:</strong> Working together on group assignments and on the football pitch.</li>
+                        <li><strong>Time Management:</strong> Balancing studies in Form Tagar with personal interests.</li>
+                        <li><strong>Adaptability:</strong> Quick to learn new tools and concepts.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGE 4: FOOTBALL CLUB PAGE (LIVERPOOL FC) -->
+        <div id="football" class="page">
+            <div class="box liverpool-box">
+                <h1>My Favourite Club: Liverpool FC</h1>
+                <p style="text-align: center; font-style: italic; font-weight: bold; color: #c8102e;">"You'll Never Walk Alone"</p>
+                <!-- Ensure the Liverpool image file is in the same folder with this exact filename -->
+                <img src="images.jpg" alt="Liverpool FC Corner Flag at Anfield" class="club-img">
+            </div>
+
+            <div class="box liverpool-box">
+                <h2>Club Quick Facts</h2>
+                <ul>
+                    <li><strong>Full Name:</strong> Liverpool Football Club</li>
+                    <li><strong>Founded:</strong> June 3, 1892</li>
+                    <li><strong>Home Stadium:</strong> Anfield (Liverpool, England)</li>
+                    <li><strong>Nickname:</strong> The Reds</li>
+                    <li><strong>Club Anthem:</strong> "You'll Never Walk Alone"</li>
+                </ul>
+            </div>
+
+            <div class="box liverpool-box">
+                <h2>Major Honours & Achievements</h2>
+                <ol>
+                    <li><strong>European Cups / UEFA Champions League:</strong> 6 Titles (Most successful English club in Europe).</li>
+                    <li><strong>English Top-Flight League Titles:</strong> 20 Titles (Joint-most in English football history).</li>
+                    <li><strong>FA Cups:</strong> 8 Titles.</li>
+                    <li><strong>EFL / League Cups:</strong> 10 Titles (Record holders).</li>
+                    <li><strong>FIFA Club World Cup:</strong> 1 Title (2019).</li>
+                </ol>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        Created by Umaier Abdullah Abrar | Class XI, Form: Tagar, Roll: 312
+    </footer>
+
+    <!-- JavaScript to Handle Multi-Page Switching -->
+    <script>
+        function showPage(pageId, btnElement) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected page and highlight button
+            document.getElementById(pageId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
