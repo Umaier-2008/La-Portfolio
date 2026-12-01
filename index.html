@@ -413,7 +413,6 @@
             color: var(--text-primary);
             text-decoration: underline;
             text-underline-offset: 3px;
-            word-break: break-all;
         }
 
         /* =========================================================
@@ -540,7 +539,7 @@
         }
 
         /* =========================================================
-           7. GRIDS, VINTAGE PHOTOGRAPHY & CLUB LOGOS
+           7. GRIDS, VINTAGE PHOTOGRAPHY & COMPACT CLUB LOGO BOXES
            ========================================================= */
         .grid-2 {
             display: grid;
@@ -550,8 +549,8 @@
 
         .grid-3 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 22px;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
         }
 
         .vintage-frame {
@@ -565,7 +564,7 @@
 
         .vintage-frame img {
             width: 100%;
-            height: 210px;
+            height: 205px;
             object-fit: cover;
             display: block;
             filter: grayscale(100%) sepia(18%) contrast(1.15);
@@ -577,56 +576,39 @@
             filter: grayscale(60%) sepia(10%) contrast(1.1);
         }
 
-        /* RCPMSC Logo: Full border-to-border fit */
-        .club-box-rcpmsc {
-            position: relative;
-            border-radius: 16px;
+        /* Compact, exact-fit square logo frames for RCPMSC & RCPD */
+        .club-logo-box {
+            width: 220px;
+            height: 220px;
+            border-radius: 18px;
             overflow: hidden;
             border: 2px solid var(--border-strong);
-            background: #000000;
-            height: 260px;
-            width: 100%;
-            margin-bottom: 18px;
-        }
-
-        .club-box-rcpmsc img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.4s ease;
-        }
-
-        .club-box-rcpmsc:hover img {
-            transform: scale(1.03);
-        }
-
-        /* RCPD Logo: High-visibility plate so dark/thin lines & text read clearly */
-        .club-box-rcpd {
-            position: relative;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 2px solid var(--border-strong);
-            background: #f4f4f4;
-            height: 260px;
-            width: 100%;
-            margin-bottom: 18px;
+            margin: 0 0 20px 0;
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 12px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+            transition: transform 0.35s ease;
         }
 
-        .club-box-rcpd img {
+        .club-logo-box:hover {
+            transform: scale(1.03);
+        }
+
+        .club-logo-box.rcpmsc-stage {
+            background: #000000;
+        }
+
+        .club-logo-box.rcpd-stage {
+            background: #ffffff;
+        }
+
+        .club-logo-box img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             display: block;
-            filter: contrast(1.65) brightness(1.12);
-            transition: transform 0.4s ease;
-        }
-
-        .club-box-rcpd:hover img {
-            transform: scale(1.03);
         }
 
         .role-badge {
@@ -654,16 +636,16 @@
 
         .institution-frame img {
             width: 100%;
-            height: 260px;
+            height: 280px;
             object-fit: cover;
             display: block;
-            filter: grayscale(75%) contrast(1.08);
+            filter: grayscale(65%) contrast(1.08);
             transition: transform 0.5s ease, filter 0.5s ease;
         }
 
         .institution-frame:hover img {
             transform: scale(1.02);
-            filter: grayscale(20%) contrast(1.05);
+            filter: grayscale(10%) contrast(1.05);
         }
 
         .vintage-caption {
@@ -985,7 +967,7 @@
                             <li><strong>Skills:</strong> Presentation design, documentation, Canva graphics, and web craft.</li>
                             <li><strong>Clubs:</strong> Leadership roles in RCPMSC and RCPD.</li>
                             <li><strong>Academics:</strong> Eleven years at Rajshahi Cantonment Public School and College.</li>
-                            <li><strong>Contact:</strong> Phone/WhatsApp, email, social links, and message form.</li>
+                            <li><strong>Contact:</strong> Phone/WhatsApp, email, social icons, and message form.</li>
                         </ol>
                     </div>
                 </div>
@@ -993,7 +975,7 @@
         </section>
 
         <!-- =====================================================
-             PAGE 2: HOBBIES (VINTAGE FOOTBALL + LIVERPOOL FC SECTION)
+             PAGE 2: HOBBIES (VINTAGE FOOTBALL + LIVERPOOL FC GALLERY)
              ===================================================== -->
         <section id="hobbies" class="view-section">
             <div class="panel">
@@ -1057,12 +1039,24 @@
                             <span class="vintage-caption">Anfield Corner Flag • Liver Bird</span>
                         </div>
                         <div class="vintage-frame">
-                            <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80" alt="Vintage Floodlit Stadium Stands" onerror="this.src='images.jpg'">
-                            <span class="vintage-caption">Historic Floodlit Anfield Nights</span>
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Anfield_2017.jpg/960px-Anfield_2017.jpg" alt="Anfield Stadium Stands Liverpool" onerror="this.src='images.jpg'">
+                            <span class="vintage-caption">Anfield Stadium • The Kop &amp; Main Stand</span>
                         </div>
                         <div class="vintage-frame">
-                            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80" alt="Vintage Football Stadium Turf" onerror="this.src='images.jpg'">
-                            <span class="vintage-caption">Classic English Football Grounds</span>
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Shankly_Gates_Anfield.jpg/960px-Shankly_Gates_Anfield.jpg" alt="Shankly Gates at Anfield" onerror="this.src='images.jpg'">
+                            <span class="vintage-caption">The Shankly Gates • You'll Never Walk Alone</span>
+                        </div>
+                        <div class="vintage-frame">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Anfield_stadium_Liverpool_2013.jpg/960px-Anfield_stadium_Liverpool_2013.jpg" alt="Anfield Pitch View" onerror="this.src='images.jpg'">
+                            <span class="vintage-caption">Historic Anfield Pitch &amp; Stands</span>
+                        </div>
+                        <div class="vintage-frame">
+                            <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80" alt="Floodlit European Nights at Anfield" onerror="this.src='images.jpg'">
+                            <span class="vintage-caption">Floodlit European Nights</span>
+                        </div>
+                        <div class="vintage-frame">
+                            <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=900&q=80" alt="Classic English Football Turf" onerror="this.src='images.jpg'">
+                            <span class="vintage-caption">Classic Merseyside Matchday Turf</span>
                         </div>
                     </div>
 
@@ -1169,7 +1163,7 @@
                 <!-- Club 1: RCPMSC -->
                 <div class="panel faded">
                     <div class="panel-body">
-                        <div class="club-box-rcpmsc">
+                        <div class="club-logo-box rcpmsc-stage">
                             <img src="271262997_105747875325687_5686850181689413463_n.jpg"
                                  alt="RCPMSC — Rajshahi Cantonment Public Math and Science Club Logo">
                         </div>
@@ -1187,8 +1181,8 @@
                 <!-- Club 2: RCPD -->
                 <div class="panel">
                     <div class="panel-body">
-                        <div class="club-box-rcpd">
-                            <img src="RCPD Logo Transparent.jpg"
+                        <div class="club-logo-box rcpd-stage">
+                            <img src="250e4119-b6be-47f4-845d-943886f37dda.jpg"
                                  alt="RCPD — Rajshahi Cantonment Public Debaters Logo">
                         </div>
                         <span class="role-badge">Secretary of Press &amp; Publications • 2026–2027</span>
@@ -1205,7 +1199,7 @@
         </section>
 
         <!-- =====================================================
-             PAGE 5: ACADEMICS (11 YEARS AT RAJCPSC + INSTITUTION PHOTO)
+             PAGE 5: ACADEMICS (11 YEARS AT RAJCPSC + rajcpsc.jgp)
              ===================================================== -->
         <section id="academics" class="view-section">
             <div class="panel">
@@ -1215,9 +1209,9 @@
                     <p>Spending eleven formative years at <strong>Rajshahi Cantonment Public School and College (RAJCPSC)</strong> has shaped my discipline, study habits, and character from early school years through Class XI in Form Tagar.</p>
 
                     <div class="institution-frame">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Rajshahi_Cantonment_Public_School_and_College.jpg/1200px-Rajshahi_Cantonment_Public_School_and_College.jpg"
+                        <img src="rajcpsc.jgp"
                              alt="Rajshahi Cantonment Public School and College"
-                             onerror="this.src='WhatsApp Image 2026-12-01 at 4.00.17 PM.jpeg'">
+                             onerror="this.onerror=null; this.src='rajcpsc.jpg';">
                         <span class="vintage-caption">Rajshahi Cantonment Public School and College • 11 Years of Learning</span>
                     </div>
                 </div>
@@ -1258,14 +1252,14 @@
         </section>
 
         <!-- =====================================================
-             PAGE 6: CONTACT (PHONE/WHATSAPP + EMAIL + SOCIALS + FORM)
+             PAGE 6: CONTACT (PHONE/WHATSAPP + EMAIL + LOGO LINKS + FORM)
              ===================================================== -->
         <section id="contact" class="view-section">
             <div class="panel">
                 <div class="panel-body">
                     <span class="eyebrow">Correspondence</span>
                     <h1>Get In Touch</h1>
-                    <p>Connect with Umaier Abdullah Abrar (Class XI, Form: Tagar, Roll: 312) via phone/WhatsApp, email, social media, or the message box below.</p>
+                    <p>Connect with Umaier Abdullah Abrar (Class XI, Form: Tagar, Roll: 312) via phone/WhatsApp, email, social icons, or the message box below.</p>
                 </div>
             </div>
 
@@ -1277,20 +1271,18 @@
                             <li><strong>Name:</strong> Umaier Abdullah Abrar</li>
                             <li><strong>Phone / WhatsApp:</strong> <a class="inline-link" href="https://wa.me/8801534240289" target="_blank" rel="noopener noreferrer">+8801534240289</a></li>
                             <li><strong>Email:</strong> <a class="inline-link" href="mailto:umaier2008@gmail.com">umaier2008@gmail.com</a></li>
-                            <li><strong>Facebook:</strong> <a class="inline-link" href="https://www.facebook.com/profile.php?id=100078017671333" target="_blank" rel="noopener noreferrer">https://www.facebook.com/profile.php?id=100078017671333</a></li>
-                            <li><strong>Instagram:</strong> <a class="inline-link" href="https://www.instagram.com/_umaier_/?hl=en" target="_blank" rel="noopener noreferrer">https://www.instagram.com/_umaier_/?hl=en</a></li>
                             <li><strong>Class &amp; Form:</strong> Class XI — Form Tagar (Roll: 312)</li>
                         </ul>
 
                         <div class="social-links-row">
-                            <a class="social-badge" href="https://www.facebook.com/profile.php?id=100078017671333" target="_blank" rel="noopener noreferrer">
+                            <a class="social-badge" href="https://www.facebook.com/profile.php?id=100078017671333" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                                 <svg class="fb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                     <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
                                 </svg>
                                 Facebook
                             </a>
 
-                            <a class="social-badge neon-ig" href="https://www.instagram.com/_umaier_/?hl=en" target="_blank" rel="noopener noreferrer">
+                            <a class="social-badge neon-ig" href="https://www.instagram.com/_umaier_/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                                 <svg class="ig-neon-icon" viewBox="0 0 24 24" fill="none" stroke="url(#igNeonGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -1330,14 +1322,14 @@
     <footer>
         <div>Umaier Abdullah Abrar — Class XI • Form: Tagar • Roll: 312 • +8801534240289 • umaier2008@gmail.com</div>
         <div class="footer-socials">
-            <a class="social-badge" href="https://www.facebook.com/profile.php?id=100078017671333" target="_blank" rel="noopener noreferrer">
+            <a class="social-badge" href="https://www.facebook.com/profile.php?id=100078017671333" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
                 <svg class="fb-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                     <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
                 </svg>
                 Facebook
             </a>
 
-            <a class="social-badge neon-ig" href="https://www.instagram.com/_umaier_/?hl=en" target="_blank" rel="noopener noreferrer">
+            <a class="social-badge neon-ig" href="https://www.instagram.com/_umaier_/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                 <svg class="ig-neon-icon" viewBox="0 0 24 24" fill="none" stroke="url(#igNeonGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -1482,11 +1474,11 @@
            CONTACT FORM & CLIPBOARD HELPER
            ========================================================= */
         document.getElementById('copyIdBtn').addEventListener('click', () => {
-            const summary = 'Umaier Abdullah Abrar | Class XI, Form Tagar, Roll 312 | +8801534240289 | umaier2008@gmail.com | FB: https://www.facebook.com/profile.php?id=100078017671333 | IG: https://www.instagram.com/_umaier_/?hl=en';
+            const summary = 'Umaier Abdullah Abrar | Class XI, Form Tagar, Roll 312 | +8801534240289 | umaier2008@gmail.com';
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(summary);
             }
-            document.getElementById('copyFeedback').textContent = 'Copied contact & social links to clipboard.';
+            document.getElementById('copyFeedback').textContent = 'Copied: ' + summary;
         });
 
         document.getElementById('contactForm').addEventListener('submit', (e) => {
@@ -1499,4 +1491,3 @@
 
 </body>
 </html>
-
